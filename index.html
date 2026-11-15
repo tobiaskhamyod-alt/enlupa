@@ -13,6 +13,7 @@
 <meta property="og:title" content="Enlupa · Powerbank leihen, laden, überall zurückgeben">
 <meta property="og:description" content="Mehr Freiheit für Menschen unterwegs und ein besseres Erlebnis bei deinem Besuch — mit Enlupa-Powerbank-Stationen in Freiburg.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231B82D8'/%3E%3Cpath d='M13 4 5 13.5h5.2L9 20l8-9.5h-5.2L13 4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/js/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
@@ -195,21 +196,37 @@
       </div>
       <div class="st-grid reveal">
         <article class="st-card">
-          <div class="st-card__photo"><img src="assets/img/standorte/cafe-movie.jpg" alt="Enlupa-Powerbank-Station bei Cafè Movie in Freiburg" width="360" height="480"></div>
+          <div class="st-card__photo"><img src="assets/img/standorte/cafe-movie.jpg" alt="Enlupa-Powerbank-Station bei Cafè Movie in Freiburg" width="360" height="480" loading="lazy"></div>
           <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>Cafè Movie</h3></div>
         </article>
         <article class="st-card">
-          <div class="st-card__photo"><img src="assets/img/standorte/puzzles.jpg" alt="Enlupa-Powerbank-Station bei Puzzles in Freiburg" width="360" height="480"></div>
+          <div class="st-card__photo"><img src="assets/img/standorte/puzzles.jpg" alt="Enlupa-Powerbank-Station bei Puzzles in Freiburg" width="360" height="480" loading="lazy"></div>
           <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>Puzzles</h3></div>
         </article>
         <article class="st-card">
-          <div class="st-card__photo"><img src="assets/img/standorte/baechle-keller.jpg" alt="Enlupa-Powerbank-Station im Bächle Keller in Freiburg" width="480" height="640"></div>
+          <div class="st-card__photo"><img src="assets/img/standorte/baechle-keller.jpg" alt="Enlupa-Powerbank-Station im Bächle Keller in Freiburg" width="480" height="640" loading="lazy"></div>
           <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>Bächle Keller</h3></div>
         </article>
         <article class="st-card">
-          <div class="st-card__photo"><img src="assets/img/standorte/bertolds.jpg" alt="Enlupa-Powerbank-Station bei Bertolds in Freiburg" width="450" height="600"></div>
+          <div class="st-card__photo"><img src="assets/img/standorte/bertolds.jpg" alt="Enlupa-Powerbank-Station bei Bertolds in Freiburg" width="450" height="600" loading="lazy"></div>
           <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>Bertolds</h3></div>
         </article>
+        <article class="st-card">
+          <div class="st-card__photo"><img src="assets/img/standorte/veggie-liebe.jpg" alt="Enlupa-Powerbank-Station am Eingang von Veggie Liebe in Freiburg" width="600" height="800" loading="lazy"></div>
+          <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>Veggie Liebe</h3></div>
+        </article>
+        <article class="st-card">
+          <div class="st-card__photo"><img src="assets/img/standorte/uc-cafe.jpg" alt="Enlupa-Powerbank-Station an der Wand im UC Café in Freiburg" width="600" height="800" loading="lazy"></div>
+          <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>UC Café</h3></div>
+        </article>
+        <article class="st-card">
+          <div class="st-card__photo"><img src="assets/img/standorte/spaeti-tag-und-nacht.jpg" alt="Enlupa-Powerbank-Station im Regal bei Späti Tag &amp; Nacht in Freiburg" width="499" height="665" loading="lazy"></div>
+          <div class="st-card__body"><span class="st-card__idx">Freiburg</span><h3>Späti Tag &amp; Nacht</h3></div>
+        </article>
+        <a class="st-card st-card--more" href="werbung-standort.html#standortpartner">
+          <div class="st-card__photo st-card__photo--more"><span class="st-card__ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+          <div class="st-card__body"><span class="st-card__idx">Nächster Standort</span><h3>Dein Café oder deine Bar?</h3></div>
+        </a>
       </div>
       <p class="st-note reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
@@ -219,28 +236,47 @@
       <div class="heads reveal" style="margin-top: clamp(2.6rem, 6vw, 4rem);">
         <span class="eyebrow">Stationen finden</span>
       </div>
-      <div class="map-combined reveal">
-        <iframe src="https://www.google.com/maps?saddr=Bertoldstra%C3%9Fe+46,+79098+Freiburg&daddr=Bertoldstra%C3%9Fe+48,+79098+Freiburg+to:Universit%C3%A4tsstra%C3%9Fe+3,+79098+Freiburg+to:Universit%C3%A4tsstra%C3%9Fe+7,+79098+Freiburg&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps: alle vier Enlupa-Stationen in Freiburg"></iframe>
+      <div class="map-combined reveal" data-st-map>
+        <div class="map-combined__canvas" role="region" aria-label="Karte: alle 7 Enlupa-Stationen in der Freiburger Innenstadt"></div>
         <div class="map-combined__list">
-          <div class="map-combined__item">
-            <h3>Bächle Keller</h3>
+          <div class="map-combined__item" data-lat="47.9955831" data-lng="7.8445091">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Bächle Keller</button></h3>
             <p>Bertoldstraße 46, 79098 Freiburg</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=B%C3%A4chle+Keller+Bertoldstra%C3%9Fe+46+79098+Freiburg" target="_blank" rel="noopener">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=B%C3%A4chle%20Keller%2C%20Bertoldstra%C3%9Fe%2046%2C%2079098%20Freiburg&amp;query_place_id=ChIJwwzB5tMdkUcR07mDGuzMC7k" target="_blank" rel="noopener" aria-label="Route zu Bächle Keller in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </div>
-          <div class="map-combined__item">
-            <h3>Bertolds</h3>
+          <div class="map-combined__item" data-lat="47.9956638" data-lng="7.8441085">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Bertolds</button></h3>
             <p>Bertoldstraße 48, 79098 Freiburg</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Bertolds+Bertoldstra%C3%9Fe+48+79098+Freiburg" target="_blank" rel="noopener">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Bertolds%2C%20Bertoldstra%C3%9Fe%2048%2C%2079098%20Freiburg&amp;query_place_id=ChIJnfGpf_sbkUcRuCFbDzP7up0" target="_blank" rel="noopener" aria-label="Route zu Bertolds in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </div>
-          <div class="map-combined__item">
-            <h3>Puzzles</h3>
+          <div class="map-combined__item" data-lat="47.9948601" data-lng="7.8488016">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Puzzles</button></h3>
             <p>Universitätsstraße 3, 79098 Freiburg</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Puzzles+Universit%C3%A4tsstra%C3%9Fe+3+79098+Freiburg" target="_blank" rel="noopener">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Puzzles%2C%20Universit%C3%A4tsstra%C3%9Fe%203%2C%2079098%20Freiburg&amp;query_place_id=ChIJ6yPmvp4ckUcRdLNONMOd1qE" target="_blank" rel="noopener" aria-label="Route zu Puzzles in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </div>
-          <div class="map-combined__item">
-            <h3>Cafè Movie</h3>
+          <div class="map-combined__item" data-lat="47.9947496" data-lng="7.8487501">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Cafè Movie</button></h3>
             <p>Universitätsstraße 7, 79098 Freiburg</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A8+Movie+Universit%C3%A4tsstra%C3%9Fe+7+79098+Freiburg" target="_blank" rel="noopener">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A8%20Movie%2C%20Universit%C3%A4tsstra%C3%9Fe%207%2C%2079098%20Freiburg&amp;query_place_id=ChIJTz6SAgAdkUcRDYAe7T6ghbU" target="_blank" rel="noopener" aria-label="Route zu Cafè Movie in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+          <div class="map-combined__item" data-lat="47.9945507" data-lng="7.8482477">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>UC Café</button></h3>
+            <p>Niemensstraße 7, 79098 Freiburg</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=UC%20Caf%C3%A9%2C%20Niemensstra%C3%9Fe%207%2C%2079098%20Freiburg&amp;query_place_id=ChIJsRmS6Z4ckUcRCyzYwtUpm4U" target="_blank" rel="noopener" aria-label="Route zu UC Café in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+          <div class="map-combined__item" data-lat="47.994313" data-lng="7.8481063">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Späti Tag &amp; Nacht</button></h3>
+            <p>Universitätsstraße 15, 79098 Freiburg</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sp%C3%A4ti%20Tag%20%26%20Nacht%2C%20Universit%C3%A4tsstra%C3%9Fe%2015%2C%2079098%20Freiburg&amp;query_place_id=ChIJJYTKFeYdkUcRCwqE6FoNf4c" target="_blank" rel="noopener" aria-label="Route zu Späti Tag &amp; Nacht in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+          <div class="map-combined__item" data-lat="47.9963831" data-lng="7.8529417">
+            <h3><button type="button" class="map-combined__pick" aria-pressed="false"><svg viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path d="M6.5 0C2.9 0 0 2.8 0 6.3 0 10.9 6.5 16 6.5 16S13 10.9 13 6.3C13 2.8 10.1 0 6.5 0zm0 8.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Veggie Liebe</button></h3>
+            <p>Engelstraße 1, 79098 Freiburg</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Veggie%20Liebe%2C%20Engelstra%C3%9Fe%201%2C%2079098%20Freiburg&amp;query_place_id=ChIJabJPsnYdkUcR5bfyoUgEg-M" target="_blank" rel="noopener" aria-label="Route zu Veggie Liebe in Google Maps">Route <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+          <div class="map-combined__item map-combined__item--all">
+            <p>7 Stationen in der Freiburger Innenstadt</p>
+            <button type="button" class="map-combined__reset" data-st-map-reset><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Alle anzeigen</button>
           </div>
         </div>
       </div>
@@ -300,6 +336,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/standorte-map.js" defer></script>
 <script src="assets/js/hero-model.js" defer></script>
 </body>
 </html>

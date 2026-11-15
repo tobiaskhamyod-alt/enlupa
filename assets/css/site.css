@@ -208,6 +208,20 @@ section { position: relative; }
 @keyframes pulse { 0%,100% { opacity:.5; transform: scale(.94);} 50% { opacity:1; transform: scale(1.04);} }
 @media (prefers-reduced-motion: reduce) { .hero__art-halo { animation: none; opacity: .6; } }
 
+/* Hero mit Foto rechts (Partner werden) */
+.hero-split { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+@media (min-width: 900px) { .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); } }
+.hero-split .photo-frame { width: min(100%, 420px); justify-self: center; }
+@media (min-width: 900px) { .hero-split .photo-frame { justify-self: end; } }
+
+/* Gerahmtes Foto: helle Aufnahmen (weiße Wand) sitzen sauber im dunklen Layout */
+.photo-frame {
+  position: relative; margin: 0; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--hairline); background: #fff;
+  box-shadow: 0 26px 60px -28px rgba(27,130,216,.55), 0 0 0 6px rgba(83,165,233,.05);
+}
+.photo-frame img { display: block; width: 100%; height: auto; }
+
 /* ================================================================
    WAS IST ENLUPA / ZIEL
    ================================================================ */
@@ -287,9 +301,17 @@ section { position: relative; }
 .price-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; margin: 0; }
 .price-card__val { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); }
 .price-card p { color: var(--muted); margin: 0; font-size: 0.94rem; }
+.price-card__unit { font-size: 0.9rem; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.price-card .price-card__fee {
+  align-self: flex-start; margin-top: 0.35rem; display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.84rem; color: var(--text); padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--hairline); background: var(--glow-soft);
+}
+.price-card__fee svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--enlupa-azure); }
+.price-note { margin: 0; color: var(--muted); font-size: 0.84rem; }
 
-/* Station-Showcase (Partner werden): Produktbild neben den Preisoptionen.
-   Gleiche Bildsprache wie das Produktbild im Hero (Glow + Drop-Shadow). */
+/* Station-Showcase (Partner werden): Foto einer echten Station neben den
+   Preisoptionen, im selben Rahmen wie die übrigen Fotos (.photo-frame). */
 .station-showcase {
   margin-top: clamp(2rem, 5vw, 3rem);
   display: grid; grid-template-columns: 1fr; gap: clamp(1.8rem, 4vw, 3rem);
@@ -297,10 +319,7 @@ section { position: relative; }
 }
 @media (min-width: 900px) { .station-showcase { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); } }
 .station-showcase__art { position: relative; display: grid; place-items: center; }
-.station-showcase__art img {
-  position: relative; width: min(78vw, 420px); height: auto;
-  filter: drop-shadow(0 20px 55px rgba(27,130,216,.3));
-}
+.station-showcase__art .photo-frame { width: min(100%, 400px); }
 .station-showcase__halo {
   position: absolute; inset: 10% 2%;
   background: radial-gradient(closest-side, var(--glow), transparent 72%);
@@ -335,28 +354,109 @@ section { position: relative; }
 }
 .st-note svg { flex: 0 0 auto; width: 20px; height: 20px; color: var(--enlupa-azure); }
 
-/* Eine gemeinsame Google-Maps-Einbettung mit allen 4 Standorten
-   (kein API-Key nötig — Routen-Kette über die echten Adressen) */
+/* Achte Kachel im Raster ("Dein Standort?") im selben Kartenformat wie die Fotos. */
+.st-card--more { color: inherit; }
+.st-card__photo--more {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(closest-side at 50% 48%, var(--glow-soft), transparent 72%),
+    var(--ink);
+  color: var(--enlupa-azure);
+}
+.st-card__ring {
+  width: clamp(54px, 9vw, 72px); aspect-ratio: 1; border-radius: 50%;
+  border: 1px dashed var(--enlupa-azure); display: grid; place-items: center;
+  transition: transform .3s, background .3s;
+}
+.st-card__ring svg { width: 44%; height: 44%; }
+.st-card--more:hover .st-card__ring { transform: scale(1.08); background: var(--glow-soft); }
+
+/* Standortkarte mit Pinnadeln (Leaflet + OpenStreetMap, kein API-Key).
+   Darunter die Adressliste; ein Klick auf einen Namen springt zum Pin. */
 .map-combined {
   margin-top: clamp(1.6rem, 4vw, 2.4rem);
   background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden;
 }
-.map-combined iframe {
-  display: block; width: 100%; aspect-ratio: 16 / 10; border: 0;
-  filter: grayscale(.2) saturate(1.1) invert(0.92) hue-rotate(180deg) contrast(0.92);
+.map-combined__canvas {
+  height: clamp(320px, 52vw, 480px); background: #0d1117; scroll-margin-top: 84px;
+  font-family: var(--font-body); z-index: 0;
 }
+.map-combined.is-nomap .map-combined__canvas { display: none; }
+/* OSM-Kacheln ins dunkle Farbschema drehen (wie zuvor beim Google-Embed) */
+.map-combined .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.6) brightness(.92) contrast(.9); }
+.map-combined .leaflet-container { background: #0d1117; color: var(--text); }
+.map-combined .leaflet-container a { color: var(--enlupa-azure); }
+.map-combined .leaflet-bar { border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px -10px #000; }
+.map-combined .leaflet-bar a {
+  background: rgba(18,21,28,.92); color: var(--text); border-bottom: 1px solid var(--hairline-2);
+  width: 34px; height: 34px; line-height: 34px;
+}
+.map-combined .leaflet-bar a:hover, .map-combined .leaflet-bar a:focus { background: var(--surface-2); color: var(--enlupa-azure); }
+.map-combined .leaflet-bar a.leaflet-disabled { background: rgba(18,21,28,.92); color: var(--muted); opacity: .5; }
+.map-combined .leaflet-control-attribution {
+  background: rgba(10,12,16,.72); color: var(--muted); font-size: 0.66rem; padding: 2px 8px; border-top-left-radius: 8px;
+}
+.map-combined .leaflet-control-attribution a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+.st-pin { background: none; border: 0; }
+.st-pin svg {
+  display: block; width: 30px; height: 38px; overflow: visible;
+  transform-origin: 50% 97%; transition: transform .2s ease;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.55));
+}
+.st-pin__body { fill: var(--enlupa-blue); stroke: #fff; stroke-width: 1.6; transition: fill .2s; }
+.st-pin__bolt { fill: #fff; }
+.st-pin__num { fill: #fff; font: 800 14px/1 var(--font-body); }
+.st-pin--group svg { transform: scale(1.12); }
+.st-pin.is-hover svg, .st-pin:hover svg, .st-pin:focus-visible svg { transform: scale(1.14); }
+.st-pin.is-active svg { transform: scale(1.26); filter: drop-shadow(0 0 10px var(--glow)) drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
+.st-pin.is-active .st-pin__body, .st-pin.is-hover .st-pin__body { fill: var(--enlupa-azure); }
+.st-pin:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .st-pin svg { transition: none; } }
+
+.map-combined .leaflet-popup-content-wrapper {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--hairline);
+  border-radius: 14px; box-shadow: 0 14px 34px -12px #000;
+}
+.map-combined .leaflet-popup-content { margin: 12px 14px; font-size: 0.82rem; line-height: 1.45; }
+.map-combined .leaflet-popup-tip { background: var(--surface-2); border: 1px solid var(--hairline); box-shadow: none; }
+.st-popup { display: flex; flex-direction: column; gap: 0.15rem; }
+.st-popup strong { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+.st-popup span { color: var(--muted); }
+.st-popup a { margin-top: 0.35rem; font-weight: 600; }
+
 .map-combined__list {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--hairline); border-top: 1px solid var(--hairline);
 }
 @media (min-width: 700px) { .map-combined__list { grid-template-columns: repeat(4, 1fr); } }
-.map-combined__item { background: var(--surface); padding: clamp(0.9rem, 2vw, 1.1rem); }
+.map-combined__item { background: var(--surface); padding: clamp(0.9rem, 2vw, 1.1rem); transition: background .25s; }
+.map-combined__item:hover, .map-combined__item.is-active { background: var(--surface-2); }
 .map-combined__item h3 { font-family: var(--font-display); font-weight: 700; font-size: 0.96rem; margin: 0 0 0.15rem; letter-spacing: -0.01em; }
+.map-combined__pick {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color .2s;
+}
+.map-combined__pick svg { flex: 0 0 auto; width: 13px; height: 16px; color: var(--enlupa-azure); }
+.map-combined__pick:hover, .map-combined__item.is-active .map-combined__pick { color: var(--enlupa-azure); }
+.map-combined__pick:focus-visible { outline: 2px solid var(--enlupa-azure); outline-offset: 3px; border-radius: 4px; }
+.map-combined:not(.is-ready) .map-combined__pick { cursor: default; }
 .map-combined__item p { margin: 0; color: var(--muted); font-size: 0.78rem; }
 .map-combined__item a {
   display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.45rem;
   font-size: 0.8rem; color: var(--enlupa-azure);
 }
 .map-combined__item a:hover { color: var(--text); }
+.map-combined__item--all { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.45rem; }
+.map-combined__item--all p { font-size: 0.78rem; }
+.map-combined__reset {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.8rem; color: var(--text); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--hairline);
+  transition: border-color .2s, background .2s;
+}
+.map-combined__reset svg { width: 14px; height: 14px; color: var(--enlupa-azure); }
+.map-combined__reset:hover { border-color: var(--enlupa-azure); background: var(--glow-soft); }
+.map-combined__reset:focus-visible { outline: 2px solid var(--enlupa-azure); outline-offset: 3px; }
+.map-combined:not(.is-ready) .map-combined__reset { display: none; }
 
 /* ================================================================
    BENTO ("Warum Enlupa" / Mehrwert-Blöcke)
@@ -405,15 +505,14 @@ section { position: relative; }
 /* ================================================================
    TEAM (Über uns)
    ================================================================ */
-.team-grid { margin-top: clamp(2rem, 5vw, 3rem); display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
-@media (min-width: 620px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
-.team-card { background: var(--surface); padding: clamp(1.6rem, 3vw, 2.1rem); display: flex; flex-direction: column; gap: 0.9rem; }
-.team-card__avatar {
-  width: 56px; height: 56px; border-radius: 50%; background: var(--glow-soft);
-  border: 1px solid var(--hairline); display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--enlupa-azure);
-}
-.team-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 0; }
+.team-layout { display: grid; grid-template-columns: 1fr; gap: clamp(1.8rem, 4vw, 3rem); align-items: center; }
+@media (min-width: 900px) { .team-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
+.team-card { background: var(--surface); display: flex; flex-direction: column; }
+.team-card__photo { aspect-ratio: 4 / 5; overflow: hidden; background: #fefefe; }
+.team-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.team-card__body { padding: clamp(0.9rem, 2vw, 1.2rem); display: flex; flex-direction: column; gap: 0.2rem; }
+.team-card h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 0.9rem + 0.6vw, 1.2rem); margin: 0; letter-spacing: -0.01em; }
 .team-card__links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.2rem; }
 .team-card__links a {
   display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem;
@@ -423,19 +522,19 @@ section { position: relative; }
 .team-card__links a:hover { border-color: var(--enlupa-azure); color: var(--text); }
 .team-card__links svg { width: 14px; height: 14px; }
 
-.soon-panel {
-  margin-top: clamp(1.6rem, 4vw, 2.2rem); padding: clamp(1.3rem, 3vw, 1.8rem);
-  border: 1px dashed var(--hairline); border-radius: var(--radius);
-  color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 0.8rem;
-}
-.soon-panel svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--enlupa-azure); }
-
 .story-block {
   margin-top: clamp(2rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--hairline);
   border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem); max-width: 74ch;
 }
 .story-block p { color: var(--muted); margin: 0 0 1.1rem; }
 .story-block p:last-child { margin-bottom: 0; }
+.story-layout {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  display: grid; grid-template-columns: 1fr; gap: clamp(1.6rem, 4vw, 2.6rem); align-items: start;
+}
+@media (min-width: 860px) { .story-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
+.story-layout .story-block { margin-top: 0; max-width: none; }
+.story-layout .photo-frame { width: min(100%, 440px); justify-self: center; }
 
 /* ================================================================
    KONTAKTWEGE (Partner werden)

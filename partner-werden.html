@@ -43,17 +43,22 @@
 
   <!-- HERO -->
   <section class="hero" style="padding-bottom: clamp(2rem, 5vh, 3rem);" aria-labelledby="hero-h1">
-    <div class="wrap">
-      <span class="eyebrow reveal">Partner werden</span>
-      <h1 id="hero-h1" class="display reveal" style="margin-top:1rem;">Lasst uns <span class="spark">reden.</span></h1>
-      <p class="lead reveal" style="margin-top:1.4rem;">
-        Hier geht's ums Kaufen oder Mieten einer eigenen Enlupa-Station, die du selbst aufstellst.
-        Soll Enlupa bei dir aufbauen und den Betrieb übernehmen, findest du das auf der
-        <a href="werbung-standort.html" style="color:var(--enlupa-azure); text-decoration:underline; text-underline-offset:3px;">Standortpartner-Seite</a>.
-      </p>
-      <p class="lead reveal" style="margin-top:1rem;">
-        Kein Formular, kein Papierkram — schreib uns direkt an. Meldet euch, wenn's passt.
-      </p>
+    <div class="wrap hero-split">
+      <div>
+        <span class="eyebrow reveal">Partner werden</span>
+        <h1 id="hero-h1" class="display reveal" style="margin-top:1rem;">Lasst uns <span class="spark">reden.</span></h1>
+        <p class="lead reveal" style="margin-top:1.4rem;">
+          Hier geht's ums Kaufen oder Mieten einer eigenen Enlupa-Station, die du selbst aufstellst.
+          Soll Enlupa bei dir aufbauen und den Betrieb übernehmen, findest du das auf der
+          <a href="werbung-standort.html" style="color:var(--enlupa-azure); text-decoration:underline; text-underline-offset:3px;">Standortpartner-Seite</a>.
+        </p>
+        <p class="lead reveal" style="margin-top:1rem;">
+          Kein Formular, kein Papierkram — schreib uns direkt an. Meldet euch, wenn's passt.
+        </p>
+      </div>
+      <figure class="photo-frame reveal">
+        <img src="assets/img/team/gruender-powerbanks.jpg" alt="Luis und Paul von Enlupa halten zwei Enlupa-Powerbanks in die Kamera" width="1000" height="1238">
+      </figure>
     </div>
   </section>
 
@@ -94,23 +99,28 @@
       <div class="station-showcase reveal">
         <div class="station-showcase__art">
           <div class="station-showcase__halo" aria-hidden="true"></div>
-          <img src="assets/img/product/station-partner.png" alt="Enlupa-Station mit Display und acht Fächern für Powerbanks" width="900" height="930">
+          <figure class="photo-frame">
+            <img src="assets/img/product/station-enlupa.jpg" alt="Enlupa-Station mit Display und Powerbank-Fächern auf einer Enlupa-Säule am Eingang eines Lokals" width="800" height="1000" loading="lazy">
+          </figure>
         </div>
         <div class="station-showcase__side">
           <div class="price-cards price-cards--stack">
             <div class="price-card">
               <span class="price-card__badge">1</span>
               <h3>Kaufen</h3>
-              <div class="price-card__val">799&nbsp;€</div>
-              <p>Einmalig, inkl. 8 Powerbanks.</p>
+              <div class="price-card__val">799&nbsp;€ <span class="price-card__unit">netto</span></div>
+              <p>Inkl. 8 Powerbanks.</p>
+              <p class="price-card__fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>umsatzabhängige Servicegebühr</p>
             </div>
             <div class="price-card">
               <span class="price-card__badge">2</span>
               <h3>Mieten</h3>
-              <div class="price-card__val">59&nbsp;€<span style="font-size:0.9rem; color:var(--muted); font-weight:600;">/Monat</span></div>
+              <div class="price-card__val">59&nbsp;€ <span class="price-card__unit">netto /&nbsp;Monat</span></div>
               <p>Inkl. 8 Powerbanks.</p>
+              <p class="price-card__fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>umsatzabhängige Servicegebühr</p>
             </div>
           </div>
+          <p class="price-note">Alle Preise netto, zzgl. gesetzlicher MwSt. Bei Kauf und Miete kommt eine umsatzabhängige Servicegebühr hinzu.</p>
           <div class="chip-row">
             <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h2.28a2 2 0 0 1 2 1.72l.34 2.65a2 2 0 0 1-.57 1.82l-1.2 1.2a16 16 0 0 0 6.6 6.6l1.2-1.2a2 2 0 0 1 1.82-.57l2.65.34a2 2 0 0 1 1.72 2V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>Technische Unterstützung</span>
             <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Unterstützung bei der Standortsuche bei Bedarf</span>
@@ -121,7 +131,7 @@
   </section>
 
   <!-- KONTAKTWEGE -->
-  <section class="section-pad rule-top" aria-labelledby="kontakt-h2">
+  <section id="kontakt" class="section-pad rule-top" aria-labelledby="kontakt-h2">
     <div class="wrap">
       <div class="heads reveal">
         <span class="eyebrow">Direkter Kontakt</span>
